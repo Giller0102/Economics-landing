@@ -3,13 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Криптовалюты как резервный актив | ВГТУ 2026</title>
-  <meta name="description" content="Интерактивные метрики исследования ВГТУ: волатильность, VaR/CVaR, максимальная просадка BTC, ETH, TRX и реакция на геополитические шоки, 2019–2026.">
+  
+  <title>Криптовалюты как резервный актив: потенциал и чувствительность к шокам | ВГТУ 2026</title>
+  <meta name="description" content="Интерактивная сводка метрик исследования ВГТУ: анализ волатильности, VaR/CVaR, максимальной просадки BTC, ETH, TRX и реакции на геополитические шоки за 2019–2026 гг.">
+  <meta name="keywords" content="криптовалюты, биткоин, резервные активы, волатильность, VaR, максимальная просадка, TRX, экономика, ВГТУ">
+  <meta name="author" content="Борисевич В. Д., Черных А. В.">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Криптовалюты как резервный актив | ВГТУ 2026">
+  <meta property="og:description" content="BTC: волатильность 67%, VaR 95% −19,4%, просадка −72,7%. Интерактивные метрики 2019–2026.">
+  <meta property="og:image" content="https://example.com/preview.jpg"> <!-- Замените на ссылку на картинку-превью, если нужно -->
+  <meta name="twitter:card" content="summary_large_image">
+
   <meta name="theme-color" content="#ffffff">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
   <style>
     :root {
       --bg: #ffffff;
@@ -37,15 +50,23 @@
     section:last-of-type { border-bottom: none; }
 
     h1, h2, h3 { font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
-    h1 { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 24px; }
+    h1 { font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.15; margin-bottom: 24px; }
     h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 12px; }
     
     .section-sub { font-size: 1rem; color: var(--text-muted); margin-bottom: 32px; font-weight: 600; }
-
     .gradient-line { height: 6px; background: linear-gradient(90deg, #000000, #B8FF3D); width: 100%; }
 
     .hero { padding: 80px 0 60px; }
-    .hero .meta { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; margin-top: 24px; text-transform: uppercase; letter-spacing: 0.05em; }
+    
+    .hero .meta { 
+      font-size: 0.85rem; 
+      color: var(--text-muted); 
+      font-weight: 600; 
+      margin-top: 32px; 
+      text-transform: uppercase; 
+      letter-spacing: 0.05em; 
+      line-height: 1.8;
+    }
 
     .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 640px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
@@ -59,7 +80,7 @@
     
     .kpi-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 16px; text-transform: uppercase; }
     .kpi-value-wrap { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
-    .kpi-value { font-size: 3rem; font-weight: 800; line-height: 1; color: var(--text-green); font-size: clamp(2rem, 8vw, 3rem); font-weight: 800; line-height: 1; color: var(--text-green)}
+    .kpi-value { font-size: clamp(2rem, 8vw, 3rem); font-weight: 800; line-height: 1; color: var(--text-green); }
     .kpi-unit { font-size: 1.2rem; font-weight: 800; color: var(--text-green); }
     .kpi-desc { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
 
@@ -78,18 +99,21 @@
     .chart-wrap { position: relative; height: 320px; width: 100%; }
     @media (min-width: 768px) { .chart-wrap { height: 400px; } }
 
+    .mobile-swipe-hint {
+      display: none; font-size: 0.8rem; color: var(--text-muted); font-weight: 600;
+      text-align: right; margin-bottom: 8px; text-transform: uppercase;
+    }
+    @media (max-width: 767px) {
+      .mobile-swipe-hint { display: block; }
+    }
+
     .table-container {
       background: var(--bg); border: 2px solid #000;
       border-radius: var(--radius); overflow-x: auto;
       scrollbar-width: thin;
     }
-    .table-container::-webkit-scrollbar {
-      height: 6px;
-    }
-    .table-container::-webkit-scrollbar-thumb {
-      background: var(--text-muted);
-      border-radius: 10px;
-    }
+    .table-container::-webkit-scrollbar { height: 6px; }
+    .table-container::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 600px; }
     th, td { padding: 16px; text-align: left; border-bottom: 2px solid #eee; vertical-align: top; }
     th { font-weight: 800; text-transform: uppercase; background: #fff; color: var(--text-main); }
@@ -101,17 +125,11 @@
     .badge.bad { background: #000; color: #fff; }
     .badge.na { background: transparent; border: 1px solid #ccc; color: #999; }
 
-    /* --- Лента событий --- */
     .events-strip { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 16px; scroll-snap-type: x mandatory; }
     .events-strip::-webkit-scrollbar { height: 6px; }
     .events-strip::-webkit-scrollbar-thumb { background: var(--accent-green); border-radius: var(--radius); }
     .event-card {
-      flex: 0 0 280px; scroll-snap-align: start;
-      background: var(--bg); border: 2px solid #000;
-      border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column;
-      flex: 0 0 85vw;
-      max-width: 280px;
-      scroll-snap-align: start;
+      flex: 0 0 85vw; max-width: 280px; scroll-snap-align: start;
       background: var(--bg); border: 2px solid #000;
       border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column;
     }
@@ -130,9 +148,15 @@
     input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; background: var(--accent-green); border: 2px solid #000; border-radius: 50%; cursor: pointer; }
     
     .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .res-box { border: 2px solid #000; padding: 16px; border-radius: var(--radius); }
+    .res-box { border: 2px solid #000; padding: 16px; border-radius: var(--radius); overflow: hidden; }
     .res-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
-    .res-val { font-size: 1.8rem; font-weight: 800; color: var(--text-green); }
+    .res-val { 
+      font-size: clamp(1.3rem, 4vw, 1.8rem); 
+      font-weight: 800; 
+      color: var(--text-green); 
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap; 
+    }
 
     .conclusions { display: grid; gap: 20px; }
     .concl-item { display: flex; gap: 16px; border-bottom: 2px solid #eee; padding-bottom: 16px; }
@@ -141,8 +165,42 @@
 
     .note { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; background: #FAFAFA; padding: 16px; border-left: 4px solid var(--accent-green); border-radius: 0 var(--radius) var(--radius) 0; margin-top: 24px; }
 
+    .download-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+    @media (min-width: 640px) { .download-grid { grid-template-columns: 1fr 1fr; } }
+    .download-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; border: 2px solid #000; border-radius: var(--radius);
+      text-decoration: none; color: #000; font-weight: 800; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .download-btn:hover { background: var(--accent-green); border-color: var(--accent-green); }
+    .download-btn svg { width: 24px; height: 24px; fill: currentColor; }
+
     footer { padding: 48px 0; text-align: center; border-top: 2px solid #000; }
     footer p { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; }
+
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); z-index: 1000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: all 0.3s;
+    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-content {
+      background: #fff; padding: 32px 24px; border-radius: var(--radius);
+      border: 4px solid #000; text-align: center; max-width: 340px; width: 90%;
+      transform: translateY(20px); transition: all 0.3s;
+    }
+    .modal-overlay.active .modal-content { transform: translateY(0); }
+    .modal-content h3 { font-size: 1.2rem; margin-bottom: 16px; }
+    .stars { display: flex; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    .star { font-size: 2rem; color: #ccc; cursor: pointer; transition: color 0.2s; user-select: none; }
+    .star.active, .star:hover { color: var(--accent-green); }
+    .modal-close {
+      background: var(--text-main); color: #fff; border: none; padding: 12px 24px;
+      border-radius: var(--radius); font-weight: 800; text-transform: uppercase;
+      font-family: var(--font); cursor: pointer; width: 100%;
+    }
   </style>
 </head>
 <body>
@@ -153,7 +211,11 @@
     <div class="container">
       <h1>Криптовалюты как резервный актив: потенциал и чувствительность к шокам</h1>
       <p class="section-sub">Интерактивная сводка метрик на основе данных 2019–2026 гг.</p>
-      <div class="meta">Борисевич В. Д., Черных А. В. · ВГТУ 2026</div>
+      
+      <div class="meta">
+        <div>Витебский государственный технологический университет · 2026</div>
+        <div>Борисевич В. Д., Черных А. В.</div>
+      </div>
     </div>
   </header>
 
@@ -215,6 +277,9 @@
     <div class="container">
       <h2>Критерии резервного актива</h2>
       <p class="section-sub">Сопоставление по стандарту BPM6</p>
+      
+      <div class="mobile-swipe-hint">Листайте вбок →</div>
+      
       <div class="table-container">
         <table id="criteria-table">
           <tbody><tr><td>Загрузка...</td></tr></tbody>
@@ -252,12 +317,44 @@
     </div>
   </section>
 
+  <section id="download-section">
+    <div class="container">
+      <h2>Материалы исследования</h2>
+      <p class="section-sub">Полные данные и методология</p>
+      <div class="download-grid">
+        <a href="./assets/report.pdf" download class="download-btn">
+          <span>Скачать доклад (PDF)</span>
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        </a>
+        <a href="./assets/appendix.pdf" download class="download-btn">
+          <span>Скачать приложения (PDF)</span>
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="container">
       <p>Витебский государственный технологический университет · 2026</p>
       <p>Борисевич В. Д., Черных А. В.</p>
     </div>
   </footer>
-  <script src="./scripts.js"></script>
+
+  <div class="modal-overlay" id="ratingModal">
+    <div class="modal-content">
+      <h3>Оцените наше исследование</h3>
+      <div class="stars" id="starContainer">
+        <span class="star" data-val="1">★</span>
+        <span class="star" data-val="2">★</span>
+        <span class="star" data-val="3">★</span>
+        <span class="star" data-val="4">★</span>
+        <span class="star" data-val="5">★</span>
+      </div>
+      <button class="modal-close" id="closeModal">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
 </body>
 </html>
