@@ -216,6 +216,7 @@ function renderRiskChart() {
       tab.classList.add('active');
       currentRiskMetric = tab.dataset.metric;
       updateRiskChart(currentRiskMetric);
+      triggerRatingModal();
     });
   });
 }
@@ -337,8 +338,54 @@ function renderPortfolio() {
     portChart.update('none');
   }
 
-  slider.addEventListener('input', update);
+  slider.addEventListener('input', () => {
+    update();
+    triggerRatingModal();
+  });
   update();
+}
+
+let modalShown = false;
+let interactionTimer = null;
+
+function showModal() {
+  if (modalShown) return;
+  modalShown = true;
+  document.getElementById('ratingModal').classList.add('active');
+}
+
+function triggerRatingModal() {
+  if (modalShown || interactionTimer) return;
+  
+  interactionTimer = setTimeout(() => {
+    showModal();
+  }, 3000);
+}
+
+function setupModal() {
+  const modal = document.getElementById('ratingModal');
+  const closeBtn = document.getElementById('closeModal');
+  const stars = document.querySelectorAll('.star');
+
+  setTimeout(showModal, 30000);
+
+  stars.forEach(star => {
+    star.addEventListener('click', (e) => {
+      const val = e.target.dataset.val;
+      stars.forEach(s => {
+        s.classList.remove('active');
+        if (s.dataset.val <= val) s.classList.add('active');
+      });
+      setTimeout(() => {
+        closeBtn.textContent = 'Спасибо!';
+        setTimeout(() => modal.classList.remove('active'), 1000);
+      }, 300);
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+  });
 }
 
 async function main() {
@@ -350,6 +397,8 @@ async function main() {
   try { renderEvents(); } catch (e) { console.error(e); }
   try { renderSubperiodChart(); } catch (e) { console.error(e); }
   try { renderPortfolio(); } catch (e) { console.error(e); }
+  
+  setupModal();
 }
 
 document.addEventListener('DOMContentLoaded', main);
