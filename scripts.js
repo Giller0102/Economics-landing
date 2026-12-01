@@ -370,20 +370,43 @@ function setupModal() {
   setTimeout(showModal, 30000);
 
   stars.forEach(star => {
-    star.addEventListener('click', (e) => {
+    star.addEventListener('click', async (e) => {
       const val = e.target.dataset.val;
+      
       stars.forEach(s => {
         s.classList.remove('active');
         if (s.dataset.val <= val) s.classList.add('active');
       });
-      fetch('https://formspree.io/f/xppdvwdk', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rating: val, page: "Крипто-лендинг" })
-      });
+
+      try {
+        const response = await fetch('https://formspree.io/f/xppdvwdk', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ 
+            rating: val, 
+            page: "Крипто-лендинг" 
+          })
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          console.error('Ошибка Formspree:', errorData);
+        } else {
+          console.log('Оценка успешно отправлена!');
+        }
+      } catch (error) {
+        console.error('Сетевая ошибка при отправке:', error);
+      }
+
       setTimeout(() => {
         closeBtn.textContent = 'Спасибо!';
-        setTimeout(() => modal.classList.remove('active'), 1000);
+        setTimeout(() => {
+          modal.classList.remove('active');
+          setTimeout(() => { closeBtn.textContent = 'Закрыть'; }, 500); 
+        }, 1000);
       }, 300);
     });
   });
