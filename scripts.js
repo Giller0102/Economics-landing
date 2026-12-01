@@ -359,7 +359,7 @@ function triggerRatingModal() {
   
   interactionTimer = setTimeout(() => {
     showModal();
-  }, 3000);
+  }, 5000);
 }
 
 function setupModal() {
