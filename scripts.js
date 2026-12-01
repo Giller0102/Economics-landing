@@ -376,6 +376,11 @@ function setupModal() {
         s.classList.remove('active');
         if (s.dataset.val <= val) s.classList.add('active');
       });
+      fetch('https://formspree.io/f/xppdvwdk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rating: val, page: "Крипто-лендинг" })
+      });
       setTimeout(() => {
         closeBtn.textContent = 'Спасибо!';
         setTimeout(() => modal.classList.remove('active'), 1000);
